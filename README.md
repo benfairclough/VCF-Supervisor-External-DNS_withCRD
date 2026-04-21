@@ -295,5 +295,5 @@ kubectl auth can-i list dnsendpoints.externaldns.k8s.io \
 
 - **No TSIG authentication:** Records are updated without cryptographic authentication. Mitigate by restricting port 53 access to the Supervisor SNAT IP at the firewall/NSX-T level.
 - **SNAT IP can change:** If the NSX-T SNAT rule is modified, the zone transfer ACL on the DNS server must be updated to match.
-- **ServiceAccount namespace is hardcoded:** The `external-dns-crd-source` ClusterRoleBinding in `supervisorapply.yaml` references the Supervisor service namespace explicitly. Update it if redeploying to a different Supervisor domain.
+- **ServiceAccount namespace is hardcoded:** The `external-dns-crd-source` ClusterRoleBinding in `0.16.1+vmware.2.CRD.yaml` references the Supervisor service namespace explicitly. Update it if redeploying to a different Supervisor domain.
 - **IPv6 must be disabled at host level OR use IP address:** The RFC2136 provider in external-dns v0.16.x uses Go's default DNS resolution, which prefers IPv6 when a hostname has an AAAA record. Always use the IPv4 address in `--rfc2136-host` to avoid SNAT path mismatches.
