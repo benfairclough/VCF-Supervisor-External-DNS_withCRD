@@ -1,12 +1,12 @@
 apiVersion: externaldns.k8s.io/v1alpha1
 kind: DNSEndpoint
 metadata:
-  name: strata-dns
-  namespace: vmservice
+  name: DNSNAME
+  namespace: NAMESPACE
 spec:
   endpoints:
-    - dnsName: strata.green.ads
+    - dnsName: RECORDNAME
       recordType: A
       targets:
-        - 10.10.10.21
+        - IP/CNAMEADDRESS/NAME
       recordTTL: 300
