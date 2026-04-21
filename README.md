@@ -108,7 +108,7 @@ Expected output ends with `XFR size: N records`. If it shows `Transfer failed`, 
 
 ## Part 2 — Supervisor Package configuration
 
-### 2.1 supervisorapply.yaml — Package definition
+### 2.1 0.16.1+vmware.2.CRD.yaml — Package definition
 
 Load this file into the vSphere Web UI under **Workload Management** → **Supervisor Services** → **Add Service**.
 
@@ -151,7 +151,7 @@ subjects:
 
 **Note:** The ServiceAccount namespace in the ClusterRoleBinding is hardcoded to the Supervisor service namespace (format: `svc-external-dns-domain-<id>`). If you redeploy into a different Supervisor domain, update this value before loading the Package.
 
-### 2.2 supervisorvalue.yaml — Package values
+### 2.2 values.yaml — Package values
 
 Apply this via the vSphere Web UI when installing or updating the service.
 
